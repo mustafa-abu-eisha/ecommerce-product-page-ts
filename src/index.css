@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Kumbh Sans", sans-serif;
+
+  --color-primary: hsl(26, 100%, 55%);
+  --color-primary-pale: hsl(25, 100%, 94%);
+  --color-very-dark: hsl(220, 13%, 13%);
+  --color-dark: hsl(219, 9%, 45%);
+  --color-grayish: hsl(220, 14%, 75%);
+  --color-light: hsl(223, 64%, 98%);
+}
+
+@layer components {
+  .show-nav-menu {
+    @apply left-0;
+  }
+  .model {
+    @apply fixed w-full h-full bg-black/75 z-1000 transition-all duration-200;
+  }
+
+  .quantity-control-btn {
+    @apply text-primary h-full w-15 lg:w-11 flex items-center justify-center cursor-pointer hover:text-primary/65 focus-visible:outline-0 focus-visible:border-2 focus-visible:border-primary;
+  }
+
+  .img-control-btn {
+    @apply absolute size-10 sm:size-14 flex items-center justify-center rounded-full bg-white text-very-dark top-1/2 -translate-y-1/2 cursor-pointer transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:text-primary disabled:cursor-not-allowed;
+  }
+}
+
+@utility container {
+  @apply max-w-full xl:max-w-277.5 mx-auto;
+}
