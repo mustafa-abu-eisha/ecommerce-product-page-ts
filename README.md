@@ -30,18 +30,18 @@ Users should be able to:
 
 ### Screenshot
 
-|                                                Design With Cart                                                |                                            Design Without Cart                                            |
-| :------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------: |
-| <img src="./src/assets/images/design-with-cart.png" width="100%" alt="Design With Cart Openning Screenshot" /> | <img src="./src/assets/images/design-screenshot.png" width="100%" alt="Design Without Cart Screenshot" /> |
+|                                               Design With Cart                                               |                                           Design Without Cart                                           |
+| :----------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
+| <img src="/docs/screenshots/design-with-cart.png" width="100%" alt="Design With Cart Openning Screenshot" /> | <img src="/docs/screenshots/design-screenshot.png" width="100%" alt="Design Without Cart Screenshot" /> |
 
-|                                       LightBox Screenshot                                       |
-| :---------------------------------------------------------------------------------------------: |
-| <img src="./src/assets/images/lightbox-screenshot.png" width="50%" alt="Lightbox Screenshot" /> |
+|                                      LightBox Screenshot                                      |
+| :-------------------------------------------------------------------------------------------: |
+| <img src="/docs/screenshots/lightbox-screenshot.png" width="50%" alt="Lightbox Screenshot" /> |
 
 ### Links
 
-- [Solution URL Here](https://github.com/mustafa-abu-eisha/ecommerce-product-page-ts)
-- [Live Site URL Here](https://ecommerce-product-page-ts-live.pages.dev/)
+- [Repository](https://github.com/mustafa-abu-eisha/ecommerce-product-page-ts)
+- [Live site](https://ecommerce-product-page-ts-live.pages.dev/)
 
 ## My process
 
