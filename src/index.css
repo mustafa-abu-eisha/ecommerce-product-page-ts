@@ -15,9 +15,6 @@
   .show-nav-menu {
     @apply left-0;
   }
-  .model {
-    @apply fixed w-full h-full bg-black/75 z-1000 transition-all duration-200;
-  }
 
   .quantity-control-btn {
     @apply text-primary h-full w-15 lg:w-11 flex items-center justify-center cursor-pointer hover:text-primary/65 focus-visible:outline-0 focus-visible:border-2 focus-visible:border-primary;
