@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type JSX } from "react";
+import { useMemo, useRef, useState, type JSX } from "react";
 
 import CartIcon from "./CartIcon";
 import type { CartTypes, NavbarPropsTypes } from "../types/productTypes";
@@ -7,40 +7,42 @@ import CloseIconBtn from "./CloseIconBtn";
 
 import logoIcon from "../assets/images/logo.svg";
 import avatarImg from "../assets/images/image-avatar.png";
-
-const navLinks: string[] = ["Collections", "Men", "Women", "About", "Contact"];
+import NavLinks from "./NavLinks";
 
 export default function Navbar({
   cart,
   handleRemoveProduct,
 }: NavbarPropsTypes): JSX.Element {
-  const [isCartOpenning, setIsCartOpenning] = useState<boolean>(false);
+  const menuDialogRef = useRef<HTMLDialogElement>(null);
+  const [isCartOpening, setIsCartOpening] = useState<boolean>(false);
   const [showMenu, setShowMenu] = useState<boolean>(false);
 
   const totalQuantities = useMemo(
     (): number =>
-      cart.reduce((acc: number, pro: CartTypes) => acc + pro.quantity || 0, 0),
+      cart.reduce((total: number, product: CartTypes) => {
+        const validQuantity = Number.isFinite(product.quantity)
+          ? product.quantity
+          : 0;
+        return total + validQuantity;
+      }, 0),
     [cart],
   );
 
   const handleToggleCart = (): void => {
-    setIsCartOpenning((prev) => !prev);
+    setIsCartOpening((prev) => !prev);
   };
 
-  const handleToggleMenu = (): void => {
-    setShowMenu((prev) => !prev);
+  const handleOpenMenu = (): void => {
+    setShowMenu(true);
+    requestAnimationFrame(() => {
+      menuDialogRef.current?.showModal();
+    });
   };
+  const handleCloseMenu = (): void => {
+    setShowMenu(false);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape" && showMenu) {
-        handleToggleMenu();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleToggleMenu, showMenu]);
+    menuDialogRef.current?.close();
+  };
 
   const isCartEmpty = totalQuantities === 0;
   return (
@@ -51,7 +53,7 @@ export default function Navbar({
             type="button"
             className="md:hidden mt-1.25 mr-4 cursor-pointer text-dark rounded-2xl hover:text-very-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary focus-visible:text-very-dark"
             aria-label="Open Nav Menu"
-            onClick={handleToggleMenu}
+            onClick={handleOpenMenu}
           >
             <svg width="16" height="15" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -63,53 +65,40 @@ export default function Navbar({
             </svg>
           </button>
           {/* Start Mobile Nav Menu */}
-          <div
-            className={`model ${showMenu ? "show-nav-menu" : "-left-full"} top-0 md:hidden`}
-          >
-            <div className="w-62.5 h-full p-6 bg-white">
+          {showMenu && (
+            <dialog
+              ref={menuDialogRef}
+              onCancel={handleCloseMenu}
+              onClose={handleCloseMenu}
+              className="m-0 h-full max-h-none w-62.5 p-6 bg-white backdrop:bg-black/60"
+            >
               <CloseIconBtn
                 className="w-3.5 h-3.75 text-dark"
                 ariaLabel="Nav Menu"
-                handleToggle={handleToggleMenu}
+                handleClose={handleCloseMenu}
               />
-              <ul className="flex flex-col mt-14 gap-8 leading-0">
-                {navLinks.map(
-                  (link: string): JSX.Element => (
-                    <li key={link}>
-                      <a
-                        href="#"
-                        className="flex items-center text-very-dark font-bold text-lg leading-4 rounded-xl relative transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-8 focus-visible:text-primary"
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-          </div>
+              <NavLinks
+                listClassName="flex flex-col mt-14 gap-8 leading-0"
+                itemClassName="h-auto"
+                linkClassName="flex items-center text-very-dark font-bold text-lg leading-4 rounded-xl relative transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-8 focus-visible:text-primary"
+              />
+            </dialog>
+          )}
           {/* End Mobile Nav Menu */}
+
           <img src={logoIcon} alt="Sneakers Logo" />
-          <ul className="hidden md:flex ml-10 lg:ml-14 gap-8.5 h-full items-center">
-            {navLinks.map(
-              (link: string): JSX.Element => (
-                <li key={link} className="h-full">
-                  <a
-                    href="#"
-                    className="flex items-center h-full text-dark leading-4 rounded-xl relative before:content-[''] before:absolute before:w-full before:h-1 before:left-0 before:bottom-0 before:bg-transparent before:transition-colors before:duration-200 transition-colors duration-200 hover:text-very-dark hover:before:bg-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:text-very-dark"
-                  >
-                    {link}
-                  </a>
-                </li>
-              ),
-            )}
-          </ul>
+          <NavLinks
+            listClassName="hidden md:flex ml-10 lg:ml-14 gap-8.5 h-full items-center"
+            itemClassName="h-full"
+            linkClassName="flex items-center h-full text-dark leading-4 rounded-xl relative before:content-[''] before:absolute before:w-full before:h-1 before:left-0 before:bottom-0 before:bg-transparent before:transition-colors before:duration-200 transition-colors duration-200 hover:text-very-dark hover:before:bg-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:text-very-dark"
+          />
         </div>
         <div className="flex items-center gap-5.5 lg:gap-11.5">
           <button
             type="button"
-            className={`relative ${isCartOpenning ? "text-very-dark" : "text-dark"} rounded-xl hover:text-very-dark hover:cursor-pointer focus-visible:outline-2 outline-offset-8 outline-primary focus-visible:text-very-dark`}
-            aria-label="Show/Hide Cart"
+            className={`relative ${isCartOpening ? "text-very-dark" : "text-dark"} rounded-xl hover:text-very-dark hover:cursor-pointer focus-visible:outline-2 outline-offset-8 outline-primary focus-visible:text-very-dark`}
+            aria-label={`Cart, ${totalQuantities} ${totalQuantities === 1 ? "Item" : "Items"}`}
+            aria-expanded={isCartOpening}
             onClick={handleToggleCart}
           >
             {!isCartEmpty && (
@@ -120,9 +109,15 @@ export default function Navbar({
             <CartIcon className="w-5.5 h-5" />
           </button>
 
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            {isCartEmpty
+              ? "Cart is empty"
+              : `${totalQuantities} ${totalQuantities === 1 ? "item" : "items"} in cart`}
+          </span>
+
           {/* Start Cart Box */}
 
-          {isCartOpenning && (
+          {isCartOpening && (
             <div className="absolute z-10 flex flex-col w-[calc(100%-16px)] sm:w-90 min-h-64 top-19 md:top-23.5 left-2 right-2 sm:right-4 sm:left-auto xl:-right-19 bg-white rounded-lg overflow-hidden shadow-[5px_28px_15px_0px_hsl(220deg_13%_13%/10%)]">
               <p className="text-very-dark px-6 pt-5.5 pb-7.25 border-b border-b-grayish/35 leading-4 font-bold">
                 Cart
