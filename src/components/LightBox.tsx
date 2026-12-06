@@ -1,4 +1,4 @@
-import { useEffect, useState, type JSX } from "react";
+import { type JSX } from "react";
 
 import type { LightBoxPropsTypes } from "../types/productTypes";
 import { getImageSrc } from "../utils/getImageSrc";
@@ -8,77 +8,62 @@ import PreviousIconBtn from "./PreviousIconBtn";
 import NextIconBtn from "./NextIconBtn";
 
 export default function LightBox({
-  handleToggleLightBox,
+  dialogRef,
   chosenImg,
   largeImages,
   thumbnails,
+  handleCloseLightBox,
+  handleSelectImg,
 }: LightBoxPropsTypes): JSX.Element {
-  const [selectedImg, setSelectedImg] = useState<number>(chosenImg);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        handleToggleLightBox();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleToggleLightBox]);
-
-  const handleSelectImg = (num: number): void => {
-    setSelectedImg(num);
-  };
-
   const handlePreviousBtn = (): void => {
-    if (selectedImg > 1) {
-      setSelectedImg(selectedImg - 1);
+    if (chosenImg > 1) {
+      handleSelectImg(chosenImg - 1);
     }
   };
 
   const handleNextBtn = (): void => {
-    if (selectedImg < thumbnails.length) {
-      handleSelectImg(selectedImg + 1);
+    if (chosenImg < thumbnails.length) {
+      handleSelectImg(chosenImg + 1);
     }
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Product Image Gallery"
-      className="model top-0 left-0 flex items-center justify-center"
+    <dialog
+      ref={dialogRef as unknown as import("react").Ref<HTMLDialogElement>}
+      onCancel={handleCloseLightBox}
+      onClose={handleCloseLightBox}
+      className="m-auto bg-transparent backdrop:bg-black/75 max-w-2xl w-full overflow-visible px-4 sm:px-0 flex items-center justify-center"
     >
-      <div className="max-w-[calc(100%-16px)] sm:max-w-137.5">
+      <div className="max-w-full sm:max-w-137.5">
         <CloseIconBtn
           className="w-5 h-5 text-white ml-auto mb-6"
           ariaLabel="Lightbox"
-          handleToggle={handleToggleLightBox}
+          handleClose={handleCloseLightBox}
         />
         <div className="relative">
           <img
-            src={getImageSrc(largeImages[selectedImg - 1])}
-            alt={`Product ${selectedImg} Image`}
-            className="rounded-xl sm:mb-10"
+            src={getImageSrc(largeImages[chosenImg - 1])}
+            alt={`Product ${chosenImg} Image`}
+            className="rounded-xl md:mb-10"
           />
           <PreviousIconBtn
             isMediumHidden={false}
-            selectedImg={selectedImg}
+            selectedImg={chosenImg}
             handlePreviousBtn={handlePreviousBtn}
           />
           <NextIconBtn
             isMediumHidden={false}
-            selectedImg={selectedImg}
+            selectedImg={chosenImg}
             thumbnails={thumbnails}
             handleNextBtn={handleNextBtn}
           />
         </div>
         <ThumbnailsBox
           thumbnails={thumbnails}
-          chosenImg={selectedImg}
+          chosenImg={chosenImg}
           handleSelectImg={handleSelectImg}
         />
       </div>
-    </div>
+    </dialog>
   );
 }

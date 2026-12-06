@@ -1,4 +1,4 @@
-import { useState, type JSX } from "react";
+import { useRef, useState, type JSX } from "react";
 
 import CartIcon from "./CartIcon";
 import { getImageSrc } from "../utils/getImageSrc";
@@ -15,6 +15,7 @@ const thumbnails = product.thumbnails;
 export default function ProductCard({
   handleAddProduct,
 }: ProductCardPropsTypes): JSX.Element {
+  const lightBoxDialogRef = useRef<HTMLDialogElement>(null);
   const [chosenImg, setChosenImg] = useState<number>(1);
   const [openLightBox, setOpenLightBox] = useState<boolean>(false);
   const [quantity, setQuantity] = useState<number>(0);
@@ -37,8 +38,16 @@ export default function ProductCard({
     }
   };
 
-  const handleToggleLightBox = (): void => {
-    setOpenLightBox((prev) => !prev);
+  const handleOpenLightBoxDialog = (): void => {
+    setOpenLightBox(true);
+    requestAnimationFrame(() => {
+      lightBoxDialogRef.current?.showModal();
+    });
+  };
+  const handleCloseLightBoxDialog = (): void => {
+    setOpenLightBox(false);
+
+    lightBoxDialogRef.current?.close();
   };
 
   const handleIncreaseQuantity = (): void => {
@@ -70,7 +79,7 @@ export default function ProductCard({
             type="button"
             className="block md:mb-7 w-full md:rounded-xl overflow-hidden cursor-pointer focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-primary"
             aria-label="Open LightBox"
-            onClick={handleToggleLightBox}
+            onClick={handleOpenLightBoxDialog}
           >
             <img
               src={getImageSrc(largeImages[chosenImg - 1])}
@@ -142,7 +151,10 @@ export default function ProductCard({
                   />
                 </svg>
               </button>
-              <span className="text-very-dark font-bold leading-4">
+              <span
+                className="text-very-dark font-bold leading-4"
+                aria-live="polite"
+              >
                 {quantity}
               </span>
               <button
@@ -180,10 +192,12 @@ export default function ProductCard({
       </section>
       {openLightBox && (
         <LightBox
-          handleToggleLightBox={handleToggleLightBox}
+          dialogRef={lightBoxDialogRef as unknown as HTMLDialogElement}
           chosenImg={chosenImg}
           largeImages={largeImages}
           thumbnails={thumbnails}
+          handleCloseLightBox={handleCloseLightBoxDialog}
+          handleSelectImg={handleSelectImg}
         />
       )}
     </>
