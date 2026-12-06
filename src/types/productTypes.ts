@@ -1,3 +1,9 @@
+export interface NavLinksPropsTypes {
+  listClassName: string;
+  itemClassName: string;
+  linkClassName: string;
+}
+
 export interface CartTypes {
   id: number;
   title: string;
@@ -22,10 +28,12 @@ export interface ThumbnailsBoxPropsTypes {
 }
 
 export interface LightBoxPropsTypes {
-  handleToggleLightBox: () => void;
+  dialogRef: HTMLDialogElement;
   chosenImg: number;
   largeImages: string[];
   thumbnails: string[];
+  handleCloseLightBox: () => void;
+  handleSelectImg: (num: number) => void;
 }
 
 export interface CartIconPropsTypes {
@@ -34,7 +42,7 @@ export interface CartIconPropsTypes {
 export interface CloseIconBtnPropsTypes {
   className: string;
   ariaLabel: string;
-  handleToggle: () => void;
+  handleClose: () => void;
 }
 export interface PreviousIconBtnPropsTypes {
   isMediumHidden: boolean;
