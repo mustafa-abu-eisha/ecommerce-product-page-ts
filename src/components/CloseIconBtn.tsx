@@ -4,15 +4,14 @@ import type { CloseIconBtnPropsTypes } from "../types/productTypes";
 export default function CloseIconBtn({
   className,
   ariaLabel,
-  handleToggle,
+  handleClose,
 }: CloseIconBtnPropsTypes): JSX.Element {
   return (
     <button
       type="button"
-      className={`${className} cursor-pointer rounded-2xl block hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary focus-visible:text-primary focus:outline-2 focus:outline-offset-4 focus:outline-primary focus:text-primary`}
-      autoFocus={true}
+      className={`${className} cursor-pointer rounded-2xl block hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary focus-visible:text-primary`}
       aria-label={`Close ${ariaLabel}`}
-      onClick={handleToggle}
+      onClick={handleClose}
     >
       <svg
         viewBox="0 0 14 15"
