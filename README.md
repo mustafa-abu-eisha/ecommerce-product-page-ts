@@ -14,6 +14,7 @@ This is a solution to the [E-commerce product page challenge on Frontend Mentor]
   - [Continued development](#continued-development)
   - [Useful resources](#useful-resources)
 - [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
 ## Overview
 
@@ -30,18 +31,18 @@ Users should be able to:
 
 ### Screenshot
 
-|                                               Design With Cart                                               |                                           Design Without Cart                                           |
-| :----------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
-| <img src="/docs/screenshots/design-with-cart.png" width="100%" alt="Design With Cart Openning Screenshot" /> | <img src="/docs/screenshots/design-screenshot.png" width="100%" alt="Design Without Cart Screenshot" /> |
+|                                             Design With Cart                                              |                                           Design Without Cart                                            |
+| :-------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/design-with-cart.png" width="100%" alt="Design With Cart Open Screenshot" /> | <img src="./docs/screenshots/design-screenshot.png" width="100%" alt="Design Without Cart Screenshot" /> |
 
-|                                      LightBox Screenshot                                      |
-| :-------------------------------------------------------------------------------------------: |
-| <img src="/docs/screenshots/lightbox-screenshot.png" width="50%" alt="Lightbox Screenshot" /> |
+|                                      LightBox Screenshot                                       |
+| :--------------------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/lightbox-screenshot.png" width="50%" alt="Lightbox Screenshot" /> |
 
 ### Links
 
-- [Repository](https://github.com/mustafa-abu-eisha/ecommerce-product-page-ts)
-- [Live site](https://ecommerce-product-page-ts-live.pages.dev/)
+- [GitHub Repository](https://github.com/mustafa-abu-eisha/ecommerce-product-page-ts)
+- [Live Demo](https://ecommerce-product-page-ts-live.pages.dev/)
 
 ## My process
 
@@ -101,6 +102,7 @@ In future projects, I plan to continue focusing on:
 
 ### Useful resources
 
+- [React Documentation](https://react.dev/) - Reference for hooks, state management, and UI patterns.
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/) - Helped with typing event handlers, state hooks, and component props cleanly.
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs) - Essential reference for responsive breakpoints, custom colors, and state variants (hover:, focus-visible:).
 
