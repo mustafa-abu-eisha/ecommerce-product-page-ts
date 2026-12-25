@@ -50,10 +50,10 @@ Users should be able to:
 
 - Semantic HTML5 markup
 - Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
+- [React](https://react.dev/) - JS library
 - [TypeScript](https://www.typescriptlang.org/) - Static type checking
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [Vite](https://vitejs.dev/) - Frontend build tool
+- [Vite](https://vite.dev/) - Frontend build tool
 - [Cloudflare Pages](https://pages.cloudflare.com/) - Deployment and hosting
 
 ### What I learned
